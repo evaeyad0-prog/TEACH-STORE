@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECH-STORE</title>
+    <meta name="description" content="متجر TECH-STORE لبيع الإكسسوارات والمنتجات التكنولوجية">
+    <link rel="stylesheet" href="css.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- رأس الموقع -->
+    <header>
+        <h3 class="gg">مرحبا بكم في TECH-STORE</h3>
+        <h1 class="TECH-STORE">TECH-STORE</h1>
+        <hr>
+        <div>
+            <h2 class="wel">Welcome To Our Store</h2>
+            <p class="dis">Discover amazing products at great prices</p>
+        </div>
+        <!-- روابط التنقل -->
+        <nav id="s">
+            <a class="q" href="prodcts.html">Products</a>
+            <a class="q" href="About.html">About</a>
+            <a class="q" href="contect.html">Contact</a>
+        </nav>
+        <img class="m" src="m.png" alt="منتجات TECH-STORE">
+    </header>
+    <!-- المحتوى الرئيسي -->
+    <main>
+        <section class="pro" aria-label="المنتجات">
+            <!-- المنتج الأول -->
+            <article class="card2">
+                <div class="leno">
+                    <img src="HP.png" alt="منتج START ST-A50">
+                </div>
+                <h3>START ST-A50</h3>
+                <p class="price">450$</p>
+                <h3>Why Choose Us?</h3>
+                <p>✓ High Quality</p>
+                <p>✓ Best Prices</p>
+                <p>✓ Great Products</p>
+                <a class="click" href="de.html">عرض التفاصيل</a>
+            </article>
+            <!-- المنتج الثاني -->
+            <article class="card2">
+                <div class="leno">
+                    <img src="images.png" alt="سماعة YOGA CD-300">
+                </div>
+                <h3>YOGA CD-300 Stereo Headphones</h3>
+                <p class="price">150$</p>
+                <h3>Why Choose Us?</h3>
+                <p>✓ High Quality</p>
+                <p>✓ Best Prices</p>
+                <p>✓ Great Products</p>
+                <a class="click" href="#">عرض التفاصيل</a>
+            </article>
+            <!-- المنتج الثالث -->
+            <article class="card2">
+                <div class="leno">
+                    <img src="shopping.png" alt="Apple AirPods Pro 3">
+                </div>
+                <h3>Ap33ple AirPods Pro 3</h3>
+                <p class="price">300$</p>
+                <h3>Why Choose Us?</h3>
+                <p>✓ High Quality</p>
+                <p>✓ Best Prices</p>
+                <p>✓ Great Products</p>
+                <a class="click" href="#">عرض التفاصيل</a>
+            </article>
+            <!-- المنتج الرابع -->
+            <article class="card2">
+                <div class="leno">
+                    <img src="shpping.png" alt="Soundcore Liberty 5 Pro Max">
+                </div>
+                <h3>Soundcore Liberty 5 Pro Max</h3>
+                <p class="price">200$</p>
+                <h3>Why Choose Us?</h3>
+                <p>✓ High Quality</p>
+                <p>✓ Best Prices</p>
+                <p>✓ Great Products</p>
+                <a class="click" href="#">عرض التفاصيل</a>
+            </article>
+        </section>
+        <button id="themeBtn" onclick="toggleTheme()">☀️</button>
+    </main>
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="footer-container">
+
+            <div class="footer-col footer-brand">
+                <h2>TECH STORE</h2>
+                <p class="footer-text">أفضل مكان للتكنولوجيا</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>روابط سريعة</h3>
+                <ul class="footer-links">
+                    <li><a class="luk" href="index.html">الرئيسية</a></li>
+                    <li><a class="luk" href="About.html">من نحن</a></li>
+                    <li><a class="luk" href="contect.html">تواصل معنا</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>تواصل معنا</h3>
+                <ul class="footer-links">
+                    <li>support@techstore.com</li>
+                    <li dir="ltr">+20 100 000 0000</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 جميع الحقوق محفوظة
+        </div>
+    </footer>
+
+    <script>
+        function toggleTheme() {
+            // تبديل الكلاس على الـ body
+            document.body.classList.toggle('light-mode');
+            // تحديد الزر
+            const btn = document.getElementById('themeBtn');
+            // فحص الوضع الحالي وتغيير الأيقونة بناءً عليه
+            if (document.body.classList.contains('light-mode')) {
+                btn.textContent = "🌙";
+            } else {
+                btn.textContent = "☀️";
+            }
+        }
+    </script>
+</body>
+</html>

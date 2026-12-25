@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Speaker | تعلم الإنجليزية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#070b1f;--bg2:#1a1050;--bg3:#06335f;--card:rgba(18,26,52,.78);--line:rgba(120,160,255,.2);--text:#eef3ff;--mute:#9db0d6;--accent:#4cc3ff;--accent2:#7c5cff;--gold:#ffc857;--danger:#ff6b81;--ok:#3ddc97}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Cairo',Tahoma,Arial,sans-serif;color:var(--text);background:linear-gradient(135deg,var(--bg1),var(--bg2) 55%,var(--bg3));background-attachment:fixed;min-height:100vh;padding-bottom:90px}
+.container{max-width:960px;margin:0 auto;padding:0 18px}
+.topbar{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(7,11,31,.7);border-bottom:1px solid var(--line)}
+.topbar .container{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:20px}
+.nav{display:flex;gap:8px;align-items:center}
+button,select{font-family:inherit;font-size:15px;border:none;border-radius:11px;padding:10px 16px}
+button{cursor:pointer;color:#fff;background:linear-gradient(135deg,#2a7cf0,#5b4bff);font-weight:600;transition:transform .15s,box-shadow .15s,filter .15s}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(60,110,255,.35);filter:brightness(1.1)}
+button:active{transform:translateY(0)}
+button.ghost{background:rgba(255,255,255,.08);box-shadow:none;border:1px solid var(--line)}
+button.gold{background:linear-gradient(135deg,#f5a623,#ffc857);color:#2a1d00}
+button.danger{background:linear-gradient(135deg,#e0405a,#ff6b81)}
+.badge{display:inline-block;min-width:22px;padding:0 7px;margin-inline-start:6px;border-radius:99px;background:#fff;color:#2a1d00;font-size:13px;line-height:22px;text-align:center;font-weight:800}
+.hero{text-align:center;padding:38px 0 22px}
+.hero h1{margin:0 0 8px;font-size:clamp(28px,5vw,42px);font-weight:800;background:linear-gradient(90deg,var(--accent),#b69cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;color:var(--mute);font-size:17px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:22px;box-shadow:0 12px 36px rgba(0,0,0,.3)}
+.panel h2{margin:0 0 16px;font-size:20px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.panel h2 span.t{display:flex;align-items:center;gap:8px}
+textarea{width:100%;min-height:140px;resize:vertical;padding:16px;border:1px solid var(--line);border-radius:14px;outline:none;background:rgba(5,9,25,.8);color:#fff;font:inherit;font-size:18px;direction:ltr;text-align:left;transition:border-color .2s,box-shadow .2s}
+textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(76,195,255,.18)}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin-top:6px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:20px}
+.setting{background:rgba(255,255,255,.05);border:1px solid var(--line);padding:14px;border-radius:14px}
+.setting label{display:block;margin-bottom:10px;color:#c6d8ff;font-size:14px}
+select{width:100%;background:#080e22;color:#fff;border:1px solid var(--line)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.status{min-height:22px;color:#9bd9ff;margin:14px 0 0;font-size:14px}
+.list{display:flex;flex-direction:column;gap:10px}
+.word{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);animation:pop .3s ease}
+.word.sentence{background:linear-gradient(135deg,rgba(76,195,255,.12),rgba(124,92,255,.14));border-color:rgba(124,92,255,.4)}
+.word.saved{border-color:rgba(255,200,87,.5)}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.info{display:flex;flex-direction:column;gap:4px;flex:1;min-width:150px}
+.en{direction:ltr;text-align:left;font-size:20px;font-weight:700;color:var(--accent)}
+.ar{font-size:17px;color:#e3ecff}
+.btns{display:flex;gap:7px;flex-wrap:wrap}
+.btns button{padding:8px 12px;font-size:14px}
+.empty{color:var(--mute);text-align:center;padding:26px 10px;margin:0}
+#saved.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,100%{box-shadow:0 12px 36px rgba(0,0,0,.3)}30%{box-shadow:0 0 0 4px var(--gold),0 0 40px rgba(255,200,87,.5)}}
+.fab{position:fixed;bottom:20px;inset-inline-start:20px;z-index:30;padding:14px 20px;border-radius:99px;box-shadow:0 10px 28px rgba(245,166,35,.45)}
+.toast{position:fixed;bottom:84px;left:50%;transform:translate(-50%,20px);background:#10183a;border:1px solid var(--line);padding:11px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:.3s;z-index:40;font-size:15px}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;color:#7d8db3;padding:26px 0 10px;font-size:14px}
+@media(max-width:560px){.brand span.n{display:none}.fab{inset-inline-start:14px;bottom:14px}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="container">
+  <div class="brand"><div class="logo">🗣</div><span class="n">English Speaker</span></div>
+  <div class="nav">
+    <button class="ghost" id="soundBtn" title="تشغيل/إيقاف المؤثرات الصوتية">🔔 المؤثرات: تشغيل</button>
+    <button class="gold" id="goSaved">⭐ المحفوظات<span class="badge" id="count">0</span></button>
+  </div>
+</div></div>
+
+<div class="container">
+<div class="hero">
+  <h1>English Speaker</h1>
+  <p>اكتب بالإنجليزي، اسمع النطق، اتعلم المعنى، واحفظ كلماتك</p>
+</div>
+
+<section class="panel">
+  <h2><span class="t">✍️ ترجمة ونطق الإنجليزية</span></h2>
+  <textarea id="englishText" maxlength="500" placeholder="Write English words or sentences here..."></textarea>
+  <div class="meta"><span>اضغط Ctrl + Enter للترجمة</span><span id="chars">0 / 500</span></div>
+  <div class="controls">
+    <button id="tBtn">🌐 ترجم</button>
+    <button id="sBtn">🔊 نطق الجملة</button>
+    <button id="slowBtn" class="ghost">🐢 نطق بطيء</button>
+    <button id="stopBtn" class="ghost">⏹ إيقاف</button>
+    <button id="clearBtn" class="ghost">🧹 مسح</button>
+  </div>
+  <div class="settings">
+    <div class="setting"><label>🎙 اختيار الصوت</label><select id="voiceSelect"><option>جاري تحميل الأصوات...</option></select></div>
+    <div class="setting"><label>⚡ السرعة: <b id="rateValue">1</b></label><input type="range" id="rate" min="0.5" max="2" step="0.1" value="1"></div>
+    <div class="setting"><label>🎚 حدة الصوت: <b id="pitchValue">1</b></label><input type="range" id="pitch" min="0.5" max="2" step="0.1" value="1"></div>
+    <div class="setting"><label>🔈 مستوى الصوت: <b id="volumeValue">1</b></label><input type="range" id="volume" min="0" max="1" step="0.1" value="1"></div>
+  </div>
+  <p class="status" id="status"></p>
+</section>
+
+<section class="panel" id="resultPanel">
+  <h2><span class="t">📖 الترجمة</span></h2>
+  <div class="list" id="result"><p class="empty">ستظهر الترجمة هنا</p></div>
+</section>
+
+<section class="panel" id="saved">
+  <h2><span class="t">⭐ الكلمات المحفوظة</span><button class="danger" id="clearSaved" style="padding:8px 14px;font-size:14px">🗑 حذف الكل</button></h2>
+  <div class="list" id="savedList"></div>
+</section>
+
+<footer>English Speaker © 2026</footer>
+</div>
+
+<button class="gold fab" id="fab">⭐ المحفوظات</button>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+
+let savedWords = store.get("savedEnglishWords", []);
+let cache = store.get("translationCache", {});
+let soundOn = store.get("soundOn", true);
+let voices = [];
+
+/* ---------- Sound effects (Web Audio) ---------- */
+let ac;
+function tone(freq, start, dur, type = "sine", vol = .12){
+  if(!soundOn) return;
+  try{
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.value = freq;
+    const t = ac.currentTime + start;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(vol, t + .01);
+    g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g); g.connect(ac.destination);
+    o.start(t); o.stop(t + dur + .02);
+  }catch(e){}
+}
+const sfx = {
+  click(){ tone(620, 0, .08, "triangle"); },
+  done(){ tone(523, 0, .14); tone(659, .1, .14); tone(784, .2, .22); },
+  save(){ tone(660, 0, .12, "triangle"); tone(990, .1, .25, "triangle"); },
+  remove(){ tone(440, 0, .12, "sawtooth", .06); tone(300, .1, .2, "sawtooth", .06); },
+  error(){ tone(200, 0, .25, "square", .06); },
+  nav(){ tone(500, 0, .08); tone(750, .07, .14); }
+};
+
+function updateSoundBtn(){ $("soundBtn").textContent = soundOn ? "🔔 المؤثرات: تشغيل" : "🔕 المؤثرات: إيقاف"; }
+$("soundBtn").onclick = () => { soundOn = !soundOn; store.set("soundOn", soundOn); updateSoundBtn(); sfx.click(); };
+updateSoundBtn();
+
+/* ---------- Helpers ---------- */
+let toastTimer;
+function toast(msg){
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+}
+function setStatus(s){ $("status").textContent = s; }
+
+/* ---------- Voices ---------- */
+// Higher score = more natural-sounding voice (Neural/Natural/Online > Google > Microsoft > others)
+function voiceScore(v){
+  const n = v.name.toLowerCase();
+  let s = 0;
+  if(/natural|neural|online/.test(n)) s = 5;
+  else if(/google/.test(n)) s = 4;
+  else if(/microsoft/.test(n)) s = 3;
+  else s = 1;
+  if(v.lang.toLowerCase() === "en-us") s += .5;
+  if(v.localService === false) s += .5; // cloud voices are usually higher quality
+  return s;
+}
+
+function loadVoices(){
+  if(!("speechSynthesis" in window)){ $("voiceSelect").innerHTML = '<option>المتصفح لا يدعم النطق</option>'; return; }
+  voices = speechSynthesis.getVoices();
+  const en = voices.filter(v => v.lang.toLowerCase().startsWith("en"));
+  const sel = $("voiceSelect"), prev = sel.value;
+  sel.innerHTML = "";
+  if(!en.length){ sel.innerHTML = '<option value="">لا توجد أصوات إنجليزية متاحة</option>'; return; }
+  en.sort((a, b) => voiceScore(b) - voiceScore(a));
+  en.forEach(v => {
+    const o = document.createElement("option");
+    o.value = voices.indexOf(v);
+    const s = voiceScore(v);
+    o.textContent = (s >= 4 ? "⭐ " : "") + v.name + " (" + v.lang + ")";
+    sel.appendChild(o);
+  });
+  const saved = store.get("voiceName", "");
+  const m = en.find(v => v.name === saved);
+  if(m) sel.value = voices.indexOf(m);
+  else if(prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
+  else if(en.length) sel.value = voices.indexOf(en[0]);
+}
+if("speechSynthesis" in window){ speechSynthesis.onvoiceschanged = loadVoices; }
+loadVoices();
+$("voiceSelect").onchange = () => { const v = voices[$("voiceSelect").value]; if(v) store.set("voiceName", v.name); sfx.click(); speak("Hello, this is my voice."); };
+
+["rate", "pitch", "volume"].forEach(id => $(id).oninput = () => $(id + "Value").textContent = $(id).value);
+
+function speak(text, slow = false){
+  if(!text.trim()) return;
+  if(!("speechSynthesis" in window)){ toast("المتصفح لا يدعم النطق"); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  const v = voices[$("voiceSelect").value];
+  if(v){ u.voice = v; u.lang = v.lang; } else u.lang = "en-US";
+  u.rate = slow ? Math.min(Number($("rate").value), .6) : Number($("rate").value);
+  u.pitch = Number($("pitch").value);
+  u.volume = Number($("volume").value);
+  speechSynthesis.speak(u);
+}
+
+/* ---------- Translation ---------- */
+async function getTranslation(text){
+  const key = text.toLowerCase();
+  if(cache[key]) return cache[key];
+  const r = await fetch("https://api.mymemory.translated.net/get?q=" + encodeURIComponent(text) + "&langpair=en|ar");
+  const d = await r.json();
+  if(d.responseStatus !== 200) throw new Error("fail");
+  cache[key] = d.responseData.translatedText;
+  store.set("translationCache", cache);
+  return cache[key];
+}
+
+function card(word, tr, opts = {}){
+  const c = document.createElement("div");
+  c.className = "word" + (opts.sentence ? " sentence" : "");
+  const info = document.createElement("div"); info.className = "info";
+  const en = document.createElement("span"); en.className = "en"; en.textContent = word;
+  const ar = document.createElement("span"); ar.className = "ar"; ar.textContent = tr;
+  info.append(en, ar);
+  const b = document.createElement("div"); b.className = "btns";
+  const play = document.createElement("button"); play.textContent = "🔊 نطق";
+  play.onclick = () => { sfx.click(); speak(word); };
+  const slow = document.createElement("button"); slow.className = "ghost"; slow.textContent = "🐢";
+  slow.title = "نطق بطيء"; slow.onclick = () => { sfx.click(); speak(word, true); };
+  b.append(play, slow);
+  if(!opts.noSave){
+    const s = document.createElement("button"); s.className = "gold"; s.textContent = "⭐ حفظ";
+    s.onclick = () => saveWord(word, tr);
+    b.append(s);
+  }
+  if(opts.onDelete){
+    const d = document.createElement("button"); d.className = "danger"; d.textContent = "🗑";
+    d.title = "حذف"; d.onclick = opts.onDelete;
+    b.append(d);
+  }
+  c.append(info, b);
+  return c;
+}
+
+async function translateText(){
+  const text = $("englishText").value.trim();
+  if(!text){ setStatus("اكتب نصاً إنجليزياً أولاً"); sfx.error(); return; }
+  const words = text.match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g) || [];
+  if(!words.length){ setStatus("لم يتم العثور على كلمات إنجليزية"); sfx.error(); return; }
+  sfx.click();
+  const result = $("result"); result.innerHTML = "";
+  const unique = [...new Set(words.map(w => w.toLowerCase()))];
+  setStatus("جاري الترجمة...");
+  $("tBtn").disabled = true;
+
+  if(words.length > 1){
+    const ph = document.createElement("div"); ph.className = "word sentence";
+    ph.textContent = "ترجمة الجملة كاملة — جاري الترجمة...";
+    result.appendChild(ph);
+    try{ ph.replaceWith(card(text, await getTranslation(text), {sentence: true, noSave: true})); }
+    catch(e){ ph.textContent = "تعذرت ترجمة الجملة كاملة"; }
+  }
+
+  let done = 0, failed = 0;
+  for(const w of unique){
+    const ph = document.createElement("div"); ph.className = "word";
+    ph.textContent = w + " — جاري الترجمة...";
+    result.appendChild(ph);
+    try{ ph.replaceWith(card(w, await getTranslation(w))); }
+    catch(e){ failed++; ph.textContent = w + " — تعذرت الترجمة، حاول مرة أخرى"; }
+    setStatus("تمت معالجة " + (++done) + " من " + unique.length + " كلمة");
+  }
+  $("tBtn").disabled = false;
+  setStatus(failed ? "انتهت الترجمة (تعذرت " + failed + " كلمة، تأكد من الإنترنت)" : "انتهت الترجمة ✅");
+  failed ? sfx.error() : sfx.done();
+}
+
+/* ---------- Saved words ---------- */
+function saveWord(word, tr){
+  if(savedWords.some(i => i.word.toLowerCase() === word.toLowerCase())){ toast("الكلمة محفوظة بالفعل"); sfx.error(); return; }
+  savedWords.push({word, translation: tr});
+  store.set("savedEnglishWords", savedWords);
+  renderSaved(); sfx.save(); toast("⭐ تم حفظ \"" + word + "\"");
+}
+
+function renderSaved(){
+  const list = $("savedList"); list.innerHTML = "";
+  $("count").textContent = savedWords.length;
+  $("clearSaved").style.display = savedWords.length ? "" : "none";
+  if(!savedWords.length){ list.innerHTML = '<p class="empty">لا توجد كلمات محفوظة حتى الآن</p>'; return; }
+  savedWords.forEach((item, i) => {
+    const c = card(item.word, item.translation, {noSave: true, onDelete: () => {
+      savedWords.splice(i, 1); store.set("savedEnglishWords", savedWords);
+      renderSaved(); sfx.remove(); toast("تم الحذف");
+    }});
+    c.classList.add("saved");
+    list.appendChild(c);
+  });
+}
+
+function goSaved(){
+  sfx.nav();
+  const s = $("saved");
+  s.scrollIntoView({behavior: "smooth", block: "start"});
+  s.classList.remove("flash"); void s.offsetWidth; s.classList.add("flash");
+  history.replaceState(null, "", "#saved");
+}
+$("goSaved").onclick = goSaved;
+$("fab").onclick = goSaved;
+$("clearSaved").onclick = () => {
+  if(!savedWords.length) return;
+  if($("clearSaved").dataset.sure){
+    savedWords = []; store.set("savedEnglishWords", savedWords);
+    delete $("clearSaved").dataset.sure; $("clearSaved").textContent = "🗑 حذف الكل";
+    renderSaved(); sfx.remove(); return;
+  }
+  $("clearSaved").dataset.sure = 1; $("clearSaved").textContent = "اضغط مرة أخرى للتأكيد";
+  setTimeout(() => { delete $("clearSaved").dataset.sure; $("clearSaved").textContent = "🗑 حذف الكل"; }, 3000);
+};
+
+/* ---------- Controls ---------- */
+$("tBtn").onclick = translateText;
+$("sBtn").onclick = () => { sfx.click(); speak($("englishText").value); };
+$("slowBtn").onclick = () => { sfx.click(); speak($("englishText").value, true); };
+$("stopBtn").onclick = () => { sfx.click(); if("speechSynthesis" in window) speechSynthesis.cancel(); };
+$("clearBtn").onclick = () => {
+  $("englishText").value = ""; $("chars").textContent = "0 / 500";
+  $("result").innerHTML = '<p class="empty">ستظهر الترجمة هنا</p>';
+  setStatus(""); if("speechSynthesis" in window) speechSynthesis.cancel(); sfx.click();
+};
+$("englishText").addEventListener("input", e => $("chars").textContent = e.target.value.length + " / 500");
+$("englishText").addEventListener("keydown", e => { if(e.ctrlKey && e.key === "Enter") translateText(); });
+
+renderSaved();
+if(location.hash === "#saved") setTimeout(goSaved, 300);
+</script>
+</body>
+</html>
